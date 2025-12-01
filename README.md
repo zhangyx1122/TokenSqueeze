@@ -82,6 +82,21 @@ llamafactory-cli train \
 ```
 
 
+## Evaluation Results
+
+The `results/` directory contains the evaluation results on various benchmarks. Below are the results for **TokenSqueeze-7B** (checkpoint-1150):
+
+| Benchmark | Accuracy | Correct / Total | Sampling |
+|-----------|----------|-----------------|----------|
+| MATH500   | 92.4%    | 462 / 500       | n=1, temp=0.6 |
+| AIME 2024 | 57.5%    | 276 / 480       | n=16, temp=0.6 |
+| AIME 2025 | 39.8%    | 191 / 480       | n=16, temp=0.6 |
+
+Each benchmark folder contains:
+- `*.json`: Summary results including accuracy, correct/total counts, and per-sample correctness with output lengths
+- `*_detail.jsonl`: Detailed results for each sample
+
+
 ## Citation
 
 If you find this work useful, please cite our paper:
