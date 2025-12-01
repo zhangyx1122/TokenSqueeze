@@ -1,0 +1,30 @@
+
+model_name_or_path: /mnt/data/x1-data/home/x1-rl/models/repo/models--deepseek-ai--DeepSeek-R1-Distill-Qwen-7B/snapshots/14dd1130311655b43c3ce41dd505f70f6ca89845
+trust_remote_code: true
+
+stage: dpo
+loss_mix_k: 0.5
+finetuning_type: full
+deepspeed: examples/deepspeed/ds_z3_offload_config.json
+dataset: dpo_v2_oldprompt_stlf_14k64_cos_0402_quantile
+template: qwen_r1
+cutoff_len: 9000 
+max_samples: 1000000 
+overwrite_cache: True 
+preprocessing_num_workers: 16 
+output_dir: $output_dir 
+logging_steps: 1 
+save_steps: 25 
+plot_loss: True 
+overwrite_output_dir: True 
+per_device_train_batch_size: 1 
+gradient_accumulation_steps: 8 
+learning_rate: 5.0e-6 
+num_train_epochs: 3.0 
+lr_scheduler_type: constant 
+bf16: True 
+ddp_timeout: 180000000 
+flash_attn: fa2 
+enable_liger_kernel: True 
+save_only_model: True
+
